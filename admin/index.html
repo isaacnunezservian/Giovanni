@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Menú Giovanini</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  
+  <!-- PANTALLA DE LOGIN -->
+  <div id="loginScreen" class="screen active">
+    <div class="login-container">
+      <div class="login-card">
+        <div class="logo-section">
+          <h1 class="logo-text">🍽️ Giovanini</h1>
+          <p class="logo-subtitle">Panel de Administración</p>
+        </div>
+        
+        <form id="loginForm" class="login-form">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input 
+              type="email" 
+              id="email" 
+              name="email" 
+              placeholder="admin@giovanini.com"
+              required
+              autocomplete="email"
+            >
+          </div>
+          
+          <div class="form-group">
+            <label for="password">Contraseña</label>
+            <input 
+              type="password" 
+              id="password" 
+              name="password" 
+              placeholder="••••••••"
+              required
+              autocomplete="current-password"
+            >
+          </div>
+          
+          <button type="submit" class="btn-primary" id="loginBtn">
+            <span class="btn-text">Ingresar</span>
+            <span class="btn-loader hidden">Cargando...</span>
+          </button>
+          
+          <div id="loginError" class="error-message hidden"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANTALLA DE DASHBOARD -->
+  <div id="dashboardScreen" class="screen">
+    <header class="dashboard-header">
+      <div class="header-content">
+        <h1 class="header-title">🍽️ Menú Giovanini</h1>
+        <button id="logoutBtn" class="btn-secondary">Cerrar Sesión</button>
+      </div>
+    </header>
+
+    <main class="dashboard-main">
+      <div class="container">
+        
+        <!-- Mensaje de carga inicial -->
+        <div id="loadingMenu" class="loading-state">
+          <div class="spinner"></div>
+          <p>Cargando menú...</p>
+        </div>
+
+        <!-- Contenedor de categorías -->
+        <div id="categoriesContainer" class="categories-container hidden">
+          <!-- Las categorías se generarán dinámicamente aquí -->
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL PARA AGREGAR ITEM -->
+  <div id="addItemModal" class="modal hidden">
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">Agregar Item</h2>
+        <button class="modal-close" id="modalClose">&times;</button>
+      </div>
+      
+      <form id="addItemForm" class="modal-form">
+        <div class="form-group">
+          <label for="itemNombre">Nombre *</label>
+          <input 
+            type="text" 
+            id="itemNombre" 
+            name="nombre" 
+            placeholder="Ej: Latte + Croissant"
+            required
+          >
+        </div>
+        
+        <div class="form-group">
+          <label for="itemDescripcion">Descripción</label>
+          <textarea 
+            id="itemDescripcion" 
+            name="descripcion" 
+            placeholder="Ej: Café con leche y croissant de manteca"
+            rows="3"
+          ></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label for="itemPrecio">Precio *</label>
+          <input 
+            type="number" 
+            id="itemPrecio" 
+            name="precio" 
+            placeholder="7500"
+            min="0"
+            step="100"
+            required
+          >
+        </div>
+        
+        <input type="hidden" id="itemCategoria" name="categoria">
+        
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="cancelAddBtn">Cancelar</button>
+          <button type="submit" class="btn-primary" id="saveItemBtn">
+            <span class="btn-text">Guardar Item</span>
+            <span class="btn-loader hidden">Guardando...</span>
+          </button>
+        </div>
+        
+        <div id="addItemError" class="error-message hidden"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- NOTIFICACIONES TOAST -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script type="module" src="script.js"></script>
+</body>
+</html>

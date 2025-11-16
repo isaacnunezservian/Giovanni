@@ -1,0 +1,22 @@
+{
+  "name": "giovanini-menu-admin",
+  "version": "1.0.0",
+  "description": "Panel de administración para el menú digital de Giovanini",
+  "main": "firestore-init-data.js",
+  "scripts": {
+    "init-data": "node firestore-init-data.js",
+    "verify": "node verify-setup.js",
+    "deploy": "firebase deploy"
+  },
+  "keywords": [
+    "firebase",
+    "firestore",
+    "menu",
+    "admin"
+  ],
+  "author": "Giovanini",
+  "license": "MIT",
+  "dependencies": {
+    "firebase-admin": "^12.0.0"
+  }
+}
